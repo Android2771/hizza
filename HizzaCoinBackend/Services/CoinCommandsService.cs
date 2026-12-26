@@ -12,7 +12,6 @@ public class CoinCommandsService
     private readonly RewardsService _rewardsService;
     private readonly ChallengesService _challengesService;
     private readonly RouletteService _rouletteService;
-    private const int CoinClaimInflationIndex = 10000;
 
     public CoinCommandsService(AccountsService accountsService, TransactionsService transactionsService,
         RewardsService rewardsService, ChallengesService challengesService, RouletteService rouletteService)
@@ -50,7 +49,7 @@ public class CoinCommandsService
         }
 
         //Calculate total base claim with streak
-        var baseClaim = GetBaseClaim() * CoinClaimInflationIndex;
+        var baseClaim = GetBaseClaim();
         var nextReward = await _rewardsService.GetAsyncNextReward(account.Streak);
         account.Streak = account.LastClaimDate == DateTime.UtcNow.Date.AddDays(-1) || account.LastClaimDate == DateTime.UtcNow.Date.AddDays(-2) || account.Streak <= 30 || account.LastClaimDate == new DateTime(2026, 4, 21) ? account.Streak + 1 : 0;
         var totalClaim = baseClaim + account.Streak;
@@ -65,7 +64,7 @@ public class CoinCommandsService
             nextReward = await _rewardsService.GetAsyncNextReward(account.Streak);
 
             claimedReward.RewardedAmount = (long)Math.Round(
-                claimedReward.RewardedAmount * CoinClaimInflationIndex * yearMultiplier
+                claimedReward.RewardedAmount * yearMultiplier
             );
             totalClaim += claimedReward.RewardedAmount;
         }
@@ -428,11 +427,11 @@ public class CoinCommandsService
     {
         var baseClaim = GetDestiny() switch
         {
-            Destiny.Small => 15L,
-            Destiny.Somewhat => 30L,
-            Destiny.Big => 40L,
-            Destiny.Very => 50L,
-            Destiny.Insane => 70L,
+            Destiny.Small => 5L,
+            Destiny.Somewhat => 10L,
+            Destiny.Big => 20L,
+            Destiny.Very => 40L,
+            Destiny.Insane => 50L,
             _ => 2
         };
 

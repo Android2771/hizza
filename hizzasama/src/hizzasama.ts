@@ -182,6 +182,8 @@ let legacyCommands : {[id: string] : (arg0: any) => void} = {
           message.channel.send(`Drea and Cath have been dating for \`${((Date.now() - (new Date(2020, 1, 21).valueOf())) / 1000 / 60 / 60 / 24 / 365.25).toFixed(5)}\` years!`)
       else if (message.author.id === "183577847418322944" || message.author.id === "148455623313326080")
           message.channel.send(`Andy Pandy and Nasi Poo have been dating for \`${((Date.now() - (new Date(2021, 7, 7)).valueOf()) / 1000 / 60 / 60 / 24 / 365.25).toFixed(5)}\` years!`)
+      else if (message.author.id === "586278312809201665" || message.author.id === "419708073083535370")
+          message.channel.send(`Anne and Arnaldo have been dating for \`${((Date.now() - (new Date(2026, 10, 6)).valueOf()) / 1000 / 60 / 60 / 24 / 365.25).toFixed(5)}\` years!`)
     },
     "FUNNY": message => {message.channel.send("THE BIG LAUGH");},
     "tay": message => {message.channel.send("I LOVE TAYLOR SWIFT 🤩😛🤯😍😱");},

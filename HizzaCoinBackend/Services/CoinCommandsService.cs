@@ -59,7 +59,7 @@ public class CoinCommandsService
         if (nextReward != null && nextReward.Streak == account.Streak)
         {
             var years = account.Streak / 365;
-            var yearMultiplier = 1m + (years * 0.20m);
+            var yearMultiplier = 1m + (years * 0.05m);
             claimedReward = nextReward;
             nextReward = await _rewardsService.GetAsyncNextReward(account.Streak);
 

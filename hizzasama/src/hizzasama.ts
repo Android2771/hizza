@@ -610,7 +610,7 @@ export async function coinClaim(interaction: ChatInputCommandInteraction) {
       state.totalClaims++;
 
       if(response.Streak > 0)
-        responseText += `\`+${response.Streak}\` Streak ${response.Streak < 30 ? 'PROTECTED' : ''}\n`;
+        responseText += `\`+${Math.min(response.Streak, 30)}\` Streak ${response.Streak < 30 ? 'PROTECTED' : ''}\n`;
       if(response.ClaimedReward.RewardedAmount > 0)
         responseText += `\`+${response.ClaimedReward.RewardedAmount.toLocaleString()}\` Reward for \`${response.ClaimedReward.Streak}\` Streak\n`;
       if(response.Multiplier > 1){
@@ -691,8 +691,18 @@ async function updateMedal(discordId : string, place : number){
     const guild = await client.guilds.fetch("841363743957975063");
     const member = await guild.members.fetch(discordId);
     const nickname = member.nickname;
-    if(nickname !== null)
-      await member.setNickname(place < 4 ? `${nickname.split(" ")[0]} ${["🥇", "🥈", "🥉"][place - 1]}` : nickname.split(" ")[0])
+    if(nickname !== null){
+      let goldMedal = "🥇"
+      let silverMedal = "🥈"
+      let bronzeMedal = "🥉"
+      if(discordId === "236478857849339905"){
+        goldMedal = "👑" + goldMedal;
+        silverMedal = "👑" + silverMedal;
+        bronzeMedal = "👑" + bronzeMedal;
+      }
+
+      await member.setNickname(place < 4 ? `${nickname.split(" ")[0]} ${[goldMedal, silverMedal, bronzeMedal][place - 1]}` : nickname.split(" ")[0])
+    }
   }catch(error){
     return;
   }

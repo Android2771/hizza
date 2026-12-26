@@ -353,19 +353,17 @@ public class CoinCommandsService
     {
         var rouletteNumber = RandomNumberGenerator.GetInt32(0, 37);
         
-        var multiplePayoutChance = GetDestiny() switch
+        var multiplePayoutAmount = GetDestiny() switch
         {
-            Destiny.Small => 1,
-            Destiny.Somewhat => 2,
-            Destiny.Big => 3,
-            Destiny.Very => 4,
-            Destiny.Insane => 5,
+            Destiny.Small => 2,
+            Destiny.Somewhat => 5,
+            Destiny.Big => 10,
+            Destiny.Very => 20,
+            Destiny.Insane => 50,
             _ => -1
         };
 
-        var multiplePayoutAmount = multiplePayoutChance * 10;
-
-        var spoils = RandomNumberGenerator.GetInt32(0, 100) < multiplePayoutChance ? bet * multiplePayoutAmount : bet * 2;
+        var spoils = RandomNumberGenerator.GetInt32(0, 1000) == 1 ? bet * multiplePayoutAmount : bet * 2;
         var betTransaction = await TakeBet(discordId, bet);
         var destinyIntervened = false;
         

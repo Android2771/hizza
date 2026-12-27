@@ -401,7 +401,8 @@ client.on("messageCreate", async (message : any) => {
         }else if(state.counter !== 0){
           let lastGoodNumber = state.counter;
           message.react('❌')
-          message.channel.send(`You made it to \`${lastGoodNumber}\`!`);
+          message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber}\` HizzaCoin!`);
+          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}`);
           state.counter = 0;
         }
 

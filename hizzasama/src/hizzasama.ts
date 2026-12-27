@@ -397,16 +397,16 @@ client.on("messageCreate", async (message : any) => {
       if(message.author.id != state.lastCounter){
         if(!isNaN(enteredNumber) && enteredNumber > 0 && enteredNumber <= Number.MAX_SAFE_INTEGER && enteredNumber === state.counter + 1){
           state.counter++;
+          state.lastCounter = message.author.id;
           message.react('✅')
         }else if(state.counter !== 0){
           let lastGoodNumber = state.counter;
           message.react('❌')
           message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber}\` HizzaCoin! 🪙`);
-          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}&transactionType=5`);
           state.counter = 0;
+          state.lastCounter = message.author.id;
+          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}&transactionType=5`);
         }
-
-        state.lastCounter = message.author.id ;
       }
     }
 

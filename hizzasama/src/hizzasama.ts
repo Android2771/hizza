@@ -401,8 +401,8 @@ client.on("messageCreate", async (message : any) => {
         }else if(state.counter !== 0){
           let lastGoodNumber = state.counter;
           message.react('❌')
-          message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber}\` HizzaCoin!`);
-          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}`);
+          message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber}\` HizzaCoin! 🪙`);
+          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}&transactionType=5`);
           state.counter = 0;
         }
 
@@ -695,16 +695,10 @@ async function updateMedal(discordId : string, place : number){
     const member = await guild.members.fetch(discordId);
     const nickname = member.nickname;
     if(nickname !== null){
-      let goldMedal = "🥇"
-      let silverMedal = "🥈"
-      let bronzeMedal = "🥉"
-      if(discordId === "236478857849339905"){
-        goldMedal = "👑" + goldMedal;
-        silverMedal = "👑" + silverMedal;
-        bronzeMedal = "👑" + bronzeMedal;
-      }
-
-      await member.setNickname(place < 4 ? `${nickname.split(" ")[0]} ${[goldMedal, silverMedal, bronzeMedal][place - 1]}` : nickname.split(" ")[0])
+      if(discordId === "236478857849339905")
+        await member.setNickname(place < 4 ? `${nickname.split(" ")[0]} ${["👑🥇", "👑🥈", "👑🥉"][place - 1]}` : `${nickname.split(" ")[0]} 👑`)
+      else
+        await member.setNickname(place < 4 ? `${nickname.split(" ")[0]} ${["🥇", "🥈", "🥉"][place - 1]}` : nickname.split(" ")[0])
     }
   }catch(error){
     return;

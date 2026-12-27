@@ -6,5 +6,6 @@ public enum TransactionType
     Claim = 1,
     Challenge = 2,
     Give = 3,
-    Roulette = 4
+    Roulette = 4,
+    Counter = 5
 }

@@ -34,9 +34,9 @@ public class CoinCommandsController : ControllerBase
         await _coinCommandsService.CoinEconomy(discordId);
 
     [HttpGet("coin-give")]
-    public async Task<ActionResult<bool>> CoinGive(string senderDiscordId, string receiverDiscordId, long amountToSend)
+    public async Task<ActionResult<bool>> CoinGive(string senderDiscordId, string receiverDiscordId, long amountToSend, TransactionType transactionType = TransactionType.Give)
     {
-        var give = await _coinCommandsService.CoinGive(senderDiscordId, receiverDiscordId, amountToSend, false);
+        var give = await _coinCommandsService.CoinGive(senderDiscordId, receiverDiscordId, amountToSend, transactionType);
         if (give.Id != null)
         {
             return Ok(give);

@@ -162,7 +162,7 @@ public class CoinCommandsService
         return null;
     }
 
-    public async Task<Transaction> CoinGive(string senderDiscordId, string receiverDiscordId, long amountToSend, bool isBet)
+    public async Task<Transaction> CoinGive(string senderDiscordId, string receiverDiscordId, long amountToSend, TransactionType transactionType)
     {
         if (amountToSend <= 0)
             return new Transaction();
@@ -185,7 +185,7 @@ public class CoinCommandsService
             receiverDiscordId,
             amountToSend,
             DateTime.Now,
-            isBet ? TransactionType.Roulette : TransactionType.Give
+            transactionType
         );
 
         await _accountsService.UpdateAsync(senderAccount.Id, senderAccount);
@@ -416,10 +416,10 @@ public class CoinCommandsService
 
 
     private async Task<Transaction> TakeBet(string discordId, long bet) =>
-        await CoinGive(discordId, "0", bet, true);
+        await CoinGive(discordId, "0", bet, TransactionType.Roulette);
 
     private async Task<Transaction> PayOutSpoils(string discordId, long spoils) =>
-        await CoinGive("0", discordId, spoils, true);
+        await CoinGive("0", discordId, spoils, TransactionType.Roulette);
 
     private long GetBaseClaim()
     {

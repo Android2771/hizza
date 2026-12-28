@@ -399,13 +399,17 @@ client.on("messageCreate", async (message : any) => {
           state.counter++;
           state.lastCounter = message.author.id;
           message.react('✅')
+          if((Math.floor(Math.random() * 25) + 1) === 1){
+            message.channel.send(`<@${message.author.id}> won \`${state.counter}\` HizzaCoin! 🪙`);
+            await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${state.counter * 2}&transactionType=5`);            
+          }
         }else if(state.counter !== 0){
           let lastGoodNumber = state.counter;
           message.react('❌')
-          message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber}\` HizzaCoin! 🪙`);
+          message.channel.send(`<@${message.author.id}> won \`${lastGoodNumber * 2}\` HizzaCoin! 🪙`);
           state.counter = 0;
           state.lastCounter = message.author.id;
-          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber}&transactionType=5`);
+          await fetch(`http://localhost:8080/api/coin-commands/coin-give?senderDiscordId=${0}&receiverDiscordId=${message.author.id}&amountToSend=${lastGoodNumber * 2}&transactionType=5`);
         }
       }
     }
